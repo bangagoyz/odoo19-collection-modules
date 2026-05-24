@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_collection_plan_document">
+
+        <t t-call="web.html_container">
+
+            <t t-foreach="docs" t-as="doc">
+
+                <t t-call="web.basic_layout">
+
+                    <div class="page">
+
+                        <!-- CUSTOM HEADER -->
+                        <table style="width: 100%; margin-bottom: 10px; font-size: 11px; border: none;">
+                            <tr>
+                                <td style="width: 30%; vertical-align: top;">
+                                    <strong>
+                                        <span t-field="doc.company_id.name"/>
+                                    </strong>
+                                    <br/>
+                                    <span t-esc="doc.company_id.street or ''"/>
+                                    <br/>
+                                    <span t-esc="doc.company_id.city or ''"/>
+                                </td>
+
+                                <td style="width: 40%; text-align: center; vertical-align: top;">
+                                    <h2 style="margin: 0; font-size: 20px;">
+                                        DAFTAR PENAGIHAN CUSTOMER
+                                    </h2>
+                                    <div style="font-size: 11px;">
+                                        Collection Assignment Sheet
+                                    </div>
+                                </td>
+
+                                <td style="width: 30%; vertical-align: top; text-align: right;">
+                                    <strong>No:</strong>
+                                    <span t-field="doc.name"/>
+                                    <br/>
+                                    <strong>Date:</strong>
+                                    <span t-field="doc.date"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- HEADER INFO -->
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 10px;">
+                            <tr>
+                                <td style="border: 1px solid #000; padding: 4px; width: 15%;">
+                                    <strong>No. Collection</strong>
+                                </td>
+                                <td style="border: 1px solid #000; padding: 4px; width: 35%;">
+                                    <span t-field="doc.name"/>
+                                </td>
+
+                                <td style="border: 1px solid #000; padding: 4px; width: 15%;">
+                                    <strong>Date</strong>
+                                </td>
+                                <td style="border: 1px solid #000; padding: 4px; width: 35%;">
+                                    <span t-field="doc.date"/>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="border: 1px solid #000; padding: 4px;">
+                                    <strong>Collector</strong>
+                                </td>
+                                <td style="border: 1px solid #000; padding: 4px;">
+                                    <span t-field="doc.collector_id.name"/>
+                                </td>
+
+                                <td style="border: 1px solid #000; padding: 4px;">
+                                    <strong>Status</strong>
+                                </td>
+                                <td style="border: 1px solid #000; padding: 4px;">
+                                    <span t-field="doc.state"/>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="border: 1px solid #000; padding: 4px;">
+                                    <strong>Total Outstanding</strong>
+                                </td>
+                                <td style="border: 1px solid #000; padding: 4px;">
+                                    <span t-field="doc.total_outstanding"/>
+                                </td>
+
+                                <td style="border: 1px solid #000; padding: 4px;">
+                                    <strong>Total Invoice</strong>
+                                </td>
+                                <td style="border: 1px solid #000; padding: 4px;">
+                                    <span t-esc="len(doc.route_line_ids)"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- DETAIL TABLE -->
+                        <table style="width: 100%; border-collapse: collapse; font-size: 9px;">
+                            <thead>
+                                <tr style="background-color: #f0f0f0;">
+                                    <th rowspan="2" style="border: 1px solid #000; padding: 4px; width: 3%;">No</th>
+                                    <th rowspan="2" style="border: 1px solid #000; padding: 4px; width: 13%;">Customer</th>
+                                    <th colspan="3" style="border: 1px solid #000; padding: 4px; width: 23%;">Invoice</th>
+                                    <th rowspan="2" style="border: 1px solid #000; padding: 4px; width: 9%;">Amount Due</th>
+
+                                    <th rowspan="2" style="border: 1px solid #000; padding: 4px; width: 8%;">Cash</th>
+                                    <th rowspan="2" style="border: 1px solid #000; padding: 4px; width: 8%;">Transfer</th>
+
+                                    <th colspan="3" style="border: 1px solid #000; padding: 4px; width: 21%;">Cheque / Giro</th>
+
+                                    <th rowspan="2" style="border: 1px solid #000; padding: 4px; width: 7%;">Official Deduction</th>
+                                    <th rowspan="2" style="border: 1px solid #000; padding: 4px; width: 8%;">Remarks</th>
+                                </tr>
+
+                                <tr style="background-color: #f0f0f0;">
+                                    <th style="border: 1px solid #000; padding: 4px;">Number</th>
+                                    <th style="border: 1px solid #000; padding: 4px;">Date</th>
+                                    <th style="border: 1px solid #000; padding: 4px;">Due Date</th>
+
+                                    <th style="border: 1px solid #000; padding: 4px;">No. Giro</th>
+                                    <th style="border: 1px solid #000; padding: 4px;">Bank</th>
+                                    <th style="border: 1px solid #000; padding: 4px;">Due Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <t t-set="line_no" t-value="0"/>
+
+                                <t t-foreach="doc.route_line_ids" t-as="line">
+
+                                    <t t-set="line_no" t-value="line_no + 1"/>
+
+                                    <tr>
+                                        <td style="border: 1px solid #000; padding: 4px; text-align: center;">
+                                            <span t-esc="line_no"/>
+                                        </td>
+
+                                        <td style="border: 1px solid #000; padding: 4px;">
+                                            <span t-field="line.partner_id.name"/>
+                                        </td>
+
+                                        <td style="border: 1px solid #000; padding: 4px;">
+                                            <span t-field="line.invoice_id.name"/>
+                                        </td>
+
+                                        <td style="border: 1px solid #000; padding: 4px; text-align: center;">
+                                            <span t-field="line.invoice_id.invoice_date"/>
+                                        </td>
+
+                                        <td style="border: 1px solid #000; padding: 4px; text-align: center;">
+                                            <span t-field="line.due_date"/>
+                                        </td>
+
+                                        <td style="border: 1px solid #000; padding: 4px; text-align: right;">
+                                            <span t-field="line.outstanding_amount"/>
+                                        </td>
+
+                                        <!-- EMPTY COLLECTOR INPUT COLUMNS -->
+                                        <td style="border: 1px solid #000; height: 28px;"></td>
+                                        <td style="border: 1px solid #000; height: 28px;"></td>
+                                        <td style="border: 1px solid #000; height: 28px;"></td>
+                                        <td style="border: 1px solid #000; height: 28px;"></td>
+                                        <td style="border: 1px solid #000; height: 28px;"></td>
+                                        <td style="border: 1px solid #000; height: 28px;"></td>
+                                        <td style="border: 1px solid #000; height: 28px;"></td>
+                                    </tr>
+
+                                </t>
+
+                                <!-- TOTAL ROW -->
+                                <tr style="font-weight: bold; background-color: #f7f7f7;">
+                                    <td colspan="5"
+                                        style="border: 1px solid #000; padding: 4px; text-align: center;">
+                                        TOTAL
+                                    </td>
+
+                                    <td style="border: 1px solid #000; padding: 4px; text-align: right;">
+                                        <span t-field="doc.total_outstanding"/>
+                                    </td>
+
+                                    <td colspan="7"
+                                        style="border: 1px solid #000; padding: 4px;">
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- SIGNATURE SECTION -->
+                        <table style="width: 100%; margin-top: 25px; border-collapse: collapse; font-size: 10px;">
+                            <tr>
+                                <th colspan="3"
+                                    style="border: 1px solid #000; padding: 4px; text-align: center;">
+                                    PENERIMAAN
+                                </th>
+
+                                <th colspan="2"
+                                    style="border: 1px solid #000; padding: 4px; text-align: center;">
+                                    PENYERAHAN
+                                </th>
+                            </tr>
+
+                            <tr>
+                                <th style="border: 1px solid #000; padding: 4px; text-align: center;">
+                                    Collector
+                                </th>
+
+                                <th style="border: 1px solid #000; padding: 4px; text-align: center;">
+                                    Inkaso
+                                </th>
+
+                                <th style="border: 1px solid #000; padding: 4px; text-align: center;">
+                                    Kasir
+                                </th>
+
+                                <th style="border: 1px solid #000; padding: 4px; text-align: center;">
+                                    Collector
+                                </th>
+
+                                <th style="border: 1px solid #000; padding: 4px; text-align: center;">
+                                    Inkaso
+                                </th>
+                            </tr>
+
+                            <tr>
+                                <td style="border: 1px solid #000; height: 55px;"></td>
+                                <td style="border: 1px solid #000; height: 55px;"></td>
+                                <td style="border: 1px solid #000; height: 55px;"></td>
+                                <td style="border: 1px solid #000; height: 55px;"></td>
+                                <td style="border: 1px solid #000; height: 55px;"></td>
+                            </tr>
+                        </table>
+
+                    </div>
+
+                </t>
+
+            </t>
+
+        </t>
+
+    </template>
+
+</odoo>

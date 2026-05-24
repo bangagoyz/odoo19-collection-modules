@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_collection_plan_v2"
+            model="ir.actions.act_window">
+
+        <field name="name">Collection Plan</field>
+
+        <field name="res_model">collection.plan</field>
+
+        <field name="view_mode">kanban,list,form</field>
+
+        <field name="view_id"
+               ref="view_collection_plan_list"/>
+
+    </record>
+
+</odoo>

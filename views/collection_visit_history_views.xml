@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_collection_visit_history_list"
+            model="ir.ui.view">
+
+        <field name="name">collection.visit.history.list</field>
+        <field name="model">collection.visit.history</field>
+
+        <field name="arch" type="xml">
+            <list>
+                <field name="visit_date"/>
+                <field name="plan_id"/>
+                <field name="collector_id"/>
+                <field name="partner_id"/>
+                <field name="invoice_id"/>
+                <field name="outstanding_amount"/>
+                <field name="collected_amount"/>
+                <field name="remaining_amount"/>
+                <field name="visit_result"/>
+                <field name="promise_date"/>
+                <field name="next_followup_date"/>
+            </list>
+        </field>
+
+    </record>
+
+    <record id="view_collection_visit_history_form"
+            model="ir.ui.view">
+
+        <field name="name">collection.visit.history.form</field>
+        <field name="model">collection.visit.history</field>
+
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+
+                    <group>
+                        <field name="visit_date"/>
+                        <field name="plan_id"/>
+                        <field name="collector_id"/>
+                    </group>
+
+                    <group>
+                        <field name="partner_id"/>
+                        <field name="invoice_id"/>
+                    </group>
+
+                    <group>
+                        <field name="outstanding_amount"/>
+                        <field name="collected_amount"/>
+                        <field name="remaining_amount"/>
+                    </group>
+
+                    <group>
+                        <field name="visit_result"/>
+                        <field name="promise_date"/>
+                        <field name="next_followup_date"/>
+                    </group>
+
+                    <group>
+                        <field name="note"/>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+
+    </record>
+
+</odoo>

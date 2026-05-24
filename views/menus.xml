@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_collection_root"
+              name="Collection"
+              sequence="10"/>
+
+    <menuitem id="menu_collection_plan"
+              name="Collection Plan"
+              parent="menu_collection_root"
+              action="action_collection_plan_v2"
+              sequence="10"/>
+
+    <record id="action_collection_collectors"
+            model="ir.actions.act_window">
+
+        <field name="name">Collectors</field>
+        <field name="res_model">res.users</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[]</field>
+
+    </record>
+
+    <menuitem id="menu_collection_collectors"
+              name="Collectors"
+              parent="menu_collection_root"
+              action="action_collection_collectors"
+              sequence="20"/>
+
+    <record id="action_collection_visit_history"
+            model="ir.actions.act_window">
+
+        <field name="name">Visit History</field>
+        <field name="res_model">collection.visit.history</field>
+        <field name="view_mode">list,form</field>
+
+    </record>
+
+    <menuitem id="menu_collection_visit_history"
+            name="Visit History"
+            parent="menu_collection_root"
+            action="action_collection_visit_history"
+            sequence="30"/>
+
+</odoo>

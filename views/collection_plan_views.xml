@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- LIST VIEW -->
+
+    <record id="view_collection_plan_list"
+            model="ir.ui.view">
+
+        <field name="name">collection.plan.list</field>
+
+        <field name="model">collection.plan</field>
+
+        <field name="priority">1</field>
+
+        <field name="arch" type="xml">
+
+            <list>
+                <field name="name"/>
+                <field name="date"/>
+                <field name="collector_id"/>
+                <field name="state"/>
+                <field name="total_outstanding"/>
+                <field name="total_collected"/>
+                <field name="achievement_percent"/>
+            </list>
+
+        </field>
+
+    </record>
+
+    <!-- FORM VIEW -->
+
+    <record id="view_collection_plan_form"
+            model="ir.ui.view">
+
+        <field name="name">collection.plan.form</field>
+
+        <field name="model">collection.plan</field>
+
+        <field name="arch" type="xml">
+
+            <form>
+
+                <header>
+
+                    <button name="action_assign"
+                            string="Assign"
+                            type="object"
+                            invisible="state != 'draft'"/>
+
+                    <button name="action_start"
+                            string="Start"
+                            type="object"
+                            invisible="state != 'assigned'"/>
+
+                    <button name="action_done"
+                            string="Done"
+                            type="object"
+                            invisible="state != 'in_progress'"/>
+
+                    <field name="state"
+                           widget="statusbar"/>
+
+
+                </header>
+
+                <sheet>
+
+                    <group>
+                        <field name="name"/>
+                        <field name="date"/>
+                        <field name="collector_id"/>
+                    </group>
+
+                    <group string="Financial Summary" col="2">
+
+                        <group>
+                            <field name="total_outstanding"
+                                readonly="1"/>
+
+                            <field name="total_collected"
+                                readonly="1"/>
+                        </group>
+
+                        <group>
+                            <field name="achievement_percent"
+                                readonly="1"/>
+                        </group>
+
+                    </group>
+
+                    <group string="Collection Performance" col="2">
+
+                        <group>
+                            <field name="total_visit_count"
+                                readonly="1"/>
+
+                            <field name="failed_visit_count"
+                                readonly="1"/>
+                        </group>
+
+                        <group>
+                            <field name="success_visit_count"
+                                readonly="1"/>
+
+                            <field name="success_rate"
+                                widget="progressbar"
+                                readonly="1"/>
+                        </group>
+
+                    </group>
+
+                    <notebook>
+
+                        <page string="Routes">
+
+                            <field name="route_line_ids">
+
+                                <list editable="bottom">
+
+                                    <field name="sequence"
+                                           widget="handle"/>
+
+                                    <field name="partner_id"/>
+
+                                    <field name="commercial_partner_id"
+                                        invisible="1"/>
+
+                                    <field name="invoice_id"/>
+
+                                    <field name="due_date"/>
+
+                                    <field name="outstanding_amount"/>
+
+                                    <field name="collected_amount"/>
+
+                                    <field name="payment_status"/>
+
+                                    <field name="promise_date"/>
+
+                                    <field name="visit_result"/>
+
+                                    <button name="action_followup"
+                                            type="object"
+                                            string="Follow Up"/>
+                                    
+                                    <button name="action_view_visit_history"
+                                            type="object"
+                                            string="History"/>
+
+                                    <field name="visit_note"/>
+
+                                </list>
+
+                            </field>
+
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+
+                <chatter reload_on_post="True">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+
+            </form>
+
+        </field>
+
+    </record>
+
+    <record id="view_collection_plan_kanban"
+        model="ir.ui.view">
+
+        <field name="name">collection.plan.kanban</field>
+
+        <field name="model">collection.plan</field>
+
+        <field name="arch" type="xml">
+
+            <kanban default_group_by="state">
+
+                <field name="name"/>
+                <field name="collector_id"/>
+                <field name="state"/>
+                <field name="total_outstanding"/>
+                <field name="total_collected"/>
+                <field name="achievement_percent"/>
+                <field name="total_visit_count"/>
+                <field name="success_visit_count"/>
+                <field name="failed_visit_count"/>
+                <field name="success_rate"/>
+
+                <templates>
+
+                    <t t-name="card">
+
+                        <div class="oe_kanban_card oe_kanban_global_click"
+                            style="padding: 12px;">
+
+                            <!-- HEADER -->
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+
+                                <strong style="font-size: 15px;">
+                                    <field name="name"/>
+                                </strong>
+
+                                <span style="font-size: 11px; padding: 2px 6px; border-radius: 8px; background-color: #eee;">
+                                    <field name="state"/>
+                                </span>
+
+                            </div>
+
+                            <!-- COLLECTOR -->
+                            <div style="font-size: 12px; margin-bottom: 8px;">
+                                <strong>Collector:</strong>
+                                <field name="collector_id"/>
+                            </div>
+
+                            <!-- FINANCIAL -->
+                            <div style="font-size: 12px; margin-bottom: 4px;">
+                                <strong>Outstanding:</strong>
+                                <field name="total_outstanding"/>
+                            </div>
+
+                            <div style="font-size: 12px; margin-bottom: 10px;">
+                                <strong>Collected:</strong>
+                                <field name="total_collected"/>
+                            </div>
+
+                            <!-- ACHIEVEMENT BAR -->
+                            <div style="font-size: 11px; margin-bottom: 3px;">
+                                Achievement:
+                                <field name="achievement_percent"/>%
+                            </div>
+
+                            <div style="height: 8px; background-color: #e5e5e5; border-radius: 4px; margin-bottom: 10px;">
+                                <div t-attf-style="height: 8px; width: #{record.achievement_percent.raw_value or 0}%; background-color: #6f42c1; border-radius: 4px;">
+                                </div>
+                            </div>
+
+                            <!-- SUCCESS RATE BAR -->
+                            <div style="font-size: 11px; margin-bottom: 3px;">
+                                Success Rate:
+                                <field name="success_rate"/>%
+                            </div>
+
+                            <div style="height: 8px; background-color: #e5e5e5; border-radius: 4px; margin-bottom: 10px;">
+                                <div t-attf-style="height: 8px; width: #{record.success_rate.raw_value or 0}%; background-color: #198754; border-radius: 4px;">
+                                </div>
+                            </div>
+
+                            <!-- VISIT STATS -->
+                            <div style="display: flex; justify-content: space-between; font-size: 11px; margin-top: 8px;">
+
+                                <span>
+                                    Visit:
+                                    <field name="total_visit_count"/>
+                                </span>
+
+                                <span>
+                                    Success:
+                                    <field name="success_visit_count"/>
+                                </span>
+
+                                <span>
+                                    Failed:
+                                    <field name="failed_visit_count"/>
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </t>
+
+                </templates>
+
+            </kanban>
+
+        </field>
+
+    </record>
+
+</odoo>

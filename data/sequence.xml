@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="seq_collection_plan"
+            model="ir.sequence">
+
+        <field name="name">Collection Plan</field>
+
+        <field name="code">collection.plan</field>
+
+        <field name="prefix">COL/%(year)s/</field>
+
+        <field name="padding">4</field>
+
+        <field name="number_increment">1</field>
+
+    </record>
+
+</odoo>

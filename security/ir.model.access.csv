@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_collection_plan,collection.plan,model_collection_plan,,1,1,1,1
+access_collection_route_line,collection.route.line,model_collection_route_line,,1,1,1,1
+access_collection_payment,collection.payment,model_collection_payment,,1,1,1,1
+access_collection_visit_history,collection.visit.history,model_collection_visit_history,,1,1,1,1
