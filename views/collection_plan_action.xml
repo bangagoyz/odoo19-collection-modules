@@ -8,7 +8,7 @@
 
         <field name="res_model">collection.plan</field>
 
-        <field name="view_mode">kanban,list,form</field>
+        <field name="view_mode">kanban,form</field>
 
         <field name="view_id"
                ref="view_collection_plan_list"/>

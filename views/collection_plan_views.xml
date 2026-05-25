@@ -58,18 +58,26 @@
                             type="object"
                             invisible="state != 'in_progress'"/>
 
+                    <button name="action_cancel"
+                            string="Cancel"
+                            type="object"
+                            invisible="state in ['done', 'cancel', 'draft']"/>
+
                     <field name="state"
                            widget="statusbar"/>
-
 
                 </header>
 
                 <sheet>
 
                     <group>
-                        <field name="name"/>
-                        <field name="date"/>
-                        <field name="collector_id"/>
+                        <field name="name"
+                            readonly="1"/>
+                        <field name="date"
+                            readonly="state != 'draft'"/>
+
+                        <field name="collector_id"
+                            readonly="state != 'draft'"/>
                     </group>
 
                     <group string="Financial Summary" col="2">
@@ -119,36 +127,51 @@
                                 <list editable="bottom">
 
                                     <field name="sequence"
-                                           widget="handle"/>
+                                           widget="handle"
+                                            readonly="parent.state != 'draft'"/>
 
-                                    <field name="partner_id"/>
+                                    <field name="partner_id"
+                                        readonly="parent.state != 'draft'"/>
 
                                     <field name="commercial_partner_id"
-                                        invisible="1"/>
+                                        column_invisible="1"/>
 
-                                    <field name="invoice_id"/>
+                                    <field name="invoice_id"
+                                        readonly="parent.state != 'draft'"/>  
 
-                                    <field name="due_date"/>
+                                    <field name="due_date"
+                                            readonly="1"/>
 
-                                    <field name="outstanding_amount"/>
+                                    <field name="outstanding_amount"
+                                        readonly="1"/>
 
-                                    <field name="collected_amount"/>
+                                    <field name="collected_amount"
+                                        readonly="parent.state not in ['in_progress']"/>
 
-                                    <field name="payment_status"/>
+                                    <field name="payment_status"
+                                        widget="badge"
+                                        readonly="1"
+                                        force_save="1"/>
 
-                                    <field name="promise_date"/>
+                                    <field name="promise_date"
+                                        readonly="parent.state not in ['in_progress']"/>
 
-                                    <field name="visit_result"/>
+                                    <field name="visit_result"
+                                        readonly="parent.state not in ['in_progress']"/>
 
+                                    <field name="visit_note"
+                                        readonly="parent.state not in ['in_progress']"/>
+                                    
                                     <button name="action_followup"
                                             type="object"
-                                            string="Follow Up"/>
+                                            string="Follow Up"
+                                            invisible="parent.state != 'in_progress'"/>
                                     
+                                        
                                     <button name="action_view_visit_history"
                                             type="object"
                                             string="History"/>
 
-                                    <field name="visit_note"/>
 
                                 </list>
 

@@ -1,4 +1,5 @@
 from odoo import models, fields, api
+from odoo.exceptions import UserError
 
 
 class CollectionPlan(models.Model):
@@ -155,10 +156,82 @@ class CollectionPlan(models.Model):
                 rec.achievement_percent = 0
 
     def action_assign(self):
-        self.state = 'assigned'
+
+        for rec in self:
+
+            if not rec.route_line_ids:
+                raise UserError(
+                    'You cannot assign this collection plan because there are no route lines.'
+                )
+
+            incomplete_lines = rec.route_line_ids.filtered(
+                lambda line: not line.partner_id or not line.invoice_id
+            )
+
+            if incomplete_lines:
+                raise UserError(
+                    'All route lines must have Customer and Invoice before assigning this collection plan.'
+                )
+
+            rec.state = 'assigned'
+
+            rec.message_post(
+                body="""
+                <b>Collection Plan Assigned</b><br/>
+                This collection plan has been assigned to the collector.
+                """,
+                body_is_html=True,
+                subtype_xmlid='mail.mt_note'
+            )
 
     def action_start(self):
         self.state = 'in_progress'
 
     def action_done(self):
-        self.state = 'done'
+
+        for rec in self:
+
+            if not rec.route_line_ids:
+                raise UserError(
+                    'You cannot mark this collection plan as done because there are no route lines.'
+                )
+
+            not_success_lines = rec.route_line_ids.filtered(
+                lambda line: line.visit_result != 'success'
+            )
+
+            if not_success_lines:
+                raise UserError(
+                    'You cannot mark this collection plan as done. All route lines must have Success visit result.'
+                )
+
+            rec.state = 'done'
+
+            rec.message_post(
+                body="""
+                <b>Collection Plan Completed</b><br/>
+                All route lines have been successfully collected.
+                """,
+                body_is_html=True,
+                subtype_xmlid='mail.mt_note'
+            )
+
+    def action_cancel(self):
+
+        for rec in self:
+
+            if rec.state == 'done':
+                raise UserError(
+                    'Done collection plan cannot be cancelled.'
+                )
+
+            rec.state = 'cancel'
+
+            rec.message_post(
+                body="""
+                <b>Collection Plan Cancelled</b><br/>
+                This collection plan has been cancelled.
+                """,
+                body_is_html=True,
+                subtype_xmlid='mail.mt_note'
+            )

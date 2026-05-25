@@ -144,10 +144,8 @@ class CollectionRouteLine(models.Model):
         store=True
     )
 
-   
-    @api.onchange('collected_amount')
-    def _onchange_collected_amount(self):
 
+    def _update_collection_status(self):
         for rec in self:
 
             if rec.collected_amount < 0:
@@ -167,15 +165,37 @@ class CollectionRouteLine(models.Model):
                 if rec.visit_result in ['partial', 'success']:
                     rec.visit_result = False
 
-                continue
-
-            if rec.collected_amount < rec.outstanding_amount:
+            elif rec.collected_amount < rec.outstanding_amount:
                 rec.payment_status = 'partial'
                 rec.visit_result = 'partial'
 
             else:
                 rec.payment_status = 'paid'
                 rec.visit_result = 'success'
+   
+    @api.onchange('collected_amount')
+    def _onchange_collected_amount(self):
+        self._update_collection_status()
+    
+
+    @api.model_create_multi
+    def create(self, vals_list):
+
+        records = super().create(vals_list)
+
+        records._update_collection_status()
+
+        return records
+
+
+    def write(self, vals):
+
+        res = super().write(vals)
+
+        if 'collected_amount' in vals or 'invoice_id' in vals:
+            self._update_collection_status()
+
+        return res
 
     @api.depends('due_date')
     def _compute_overdue_days(self):
